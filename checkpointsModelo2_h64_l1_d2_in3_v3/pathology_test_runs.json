@@ -1,0 +1,15 @@
+[
+  {
+    "timestamp": "2026-10-27T23:38:43",
+    "epoch": 8,
+    "macro_f1": 0.4143,
+    "test_corr": 0.1353,
+    "test_prd": 105.69,
+    "per_class_f1": {
+      "bradicardia": 0.0,
+      "taquicardia": 0.7332,
+      "arritmia": null,
+      "hipoxemia": 0.5097
+    }
+  }
+]
