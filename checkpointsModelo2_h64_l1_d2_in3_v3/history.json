@@ -1,0 +1,2095 @@
+[
+  {
+    "epoch": 1,
+    "train": {
+      "loss": 1.4421898228021512,
+      "mse": 0.9952305917238867,
+      "pearson": 0.9112383020251145,
+      "smooth": 0.00022076053857105827,
+      "pathology_bce": 0.8678145345174009
+    },
+    "val": {
+      "loss": 1.5461145160587262,
+      "mse": 1.0763505203454564,
+      "pearson": 1.0224077337456547,
+      "smooth": 0.00013630436135457914,
+      "pathology_bce": 0.8143362350543673,
+      "rmse_mean": 1.0374730825424194,
+      "prd_mean": 103.73344421386719,
+      "corr_mean": -0.014949452131986618,
+      "prd_per_lead": [
+        103.73344421386719
+      ],
+      "corr_per_lead": [
+        -0.014949452131986618
+      ],
+      "pathology_metrics": {
+        "macro_f1": 0.0538,
+        "n_classes_evaluated": 3,
+        "per_class": {
+          "bradicardia": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1109,
+                803
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "taquicardia": {
+            "f1": 0.1615,
+            "precision": 0.0879,
+            "recall": 1.0,
+            "support": 168,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                0,
+                1744
+              ],
+              [
+                0,
+                168
+              ]
+            ]
+          },
+          "arritmia": {
+            "f1": null,
+            "precision": null,
+            "recall": null,
+            "support": 0,
+            "n_valid_samples": 0,
+            "confusion_matrix": null
+          },
+          "hipoxemia": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 110,
+            "n_valid_samples": 1911,
+            "confusion_matrix": [
+              [
+                1799,
+                2
+              ],
+              [
+                110,
+                0
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 2,
+    "train": {
+      "loss": 1.3799168034411209,
+      "mse": 0.966700928979339,
+      "pearson": 0.8134984150702097,
+      "smooth": 0.0008905408728061575,
+      "pathology_bce": 0.8452670476094117
+    },
+    "val": {
+      "loss": 1.4058103526486512,
+      "mse": 1.006113598286856,
+      "pearson": 0.9285379224242526,
+      "smooth": 0.0011744468919075558,
+      "pathology_bce": 0.6051703481993416,
+      "rmse_mean": 1.0030521154403687,
+      "prd_mean": 100.29180145263672,
+      "corr_mean": 0.0822315365076065,
+      "prd_per_lead": [
+        100.29180145263672
+      ],
+      "corr_per_lead": [
+        0.0822315365076065
+      ],
+      "pathology_metrics": {
+        "macro_f1": 0.0769,
+        "n_classes_evaluated": 3,
+        "per_class": {
+          "bradicardia": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1912,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "taquicardia": {
+            "f1": 0.2308,
+            "precision": 0.1331,
+            "recall": 0.869,
+            "support": 168,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                793,
+                951
+              ],
+              [
+                22,
+                146
+              ]
+            ]
+          },
+          "arritmia": {
+            "f1": null,
+            "precision": null,
+            "recall": null,
+            "support": 0,
+            "n_valid_samples": 0,
+            "confusion_matrix": null
+          },
+          "hipoxemia": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 110,
+            "n_valid_samples": 1911,
+            "confusion_matrix": [
+              [
+                1801,
+                0
+              ],
+              [
+                110,
+                0
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 3,
+    "train": {
+      "loss": 1.276826978782785,
+      "mse": 0.9152705537502515,
+      "pearson": 0.706244227693337,
+      "smooth": 0.0036265057952609564,
+      "pathology_bce": 0.7467795954034363
+    },
+    "val": {
+      "loss": 1.35403449989263,
+      "mse": 1.008397644533772,
+      "pearson": 0.8662630322089255,
+      "smooth": 0.004200180869736557,
+      "pathology_bce": 0.42716740115417096,
+      "rmse_mean": 1.0041899681091309,
+      "prd_mean": 100.40558624267578,
+      "corr_mean": 0.1356309950351715,
+      "prd_per_lead": [
+        100.40558624267578
+      ],
+      "corr_per_lead": [
+        0.1356309950351715
+      ],
+      "pathology_metrics": {
+        "macro_f1": 0.2464,
+        "n_classes_evaluated": 3,
+        "per_class": {
+          "bradicardia": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1912,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "taquicardia": {
+            "f1": 0.6576,
+            "precision": 0.5311,
+            "recall": 0.8631,
+            "support": 168,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1616,
+                128
+              ],
+              [
+                23,
+                145
+              ]
+            ]
+          },
+          "arritmia": {
+            "f1": null,
+            "precision": null,
+            "recall": null,
+            "support": 0,
+            "n_valid_samples": 0,
+            "confusion_matrix": null
+          },
+          "hipoxemia": {
+            "f1": 0.0816,
+            "precision": 0.0493,
+            "recall": 0.2364,
+            "support": 110,
+            "n_valid_samples": 1911,
+            "confusion_matrix": [
+              [
+                1300,
+                501
+              ],
+              [
+                84,
+                26
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 4,
+    "train": {
+      "loss": 1.196338158660243,
+      "mse": 0.8822939628670239,
+      "pearson": 0.6613377367602232,
+      "smooth": 0.007515213838923482,
+      "pathology_bce": 0.5755280457585981
+    },
+    "val": {
+      "loss": 1.3750165661009786,
+      "mse": 1.0240381424895888,
+      "pearson": 0.8484877446455935,
+      "smooth": 0.00769565847924439,
+      "pathology_bce": 0.47934479780775735,
+      "rmse_mean": 1.0119476318359375,
+      "prd_mean": 101.18124389648438,
+      "corr_mean": 0.1543256640434265,
+      "prd_per_lead": [
+        101.18124389648438
+      ],
+      "corr_per_lead": [
+        0.1543256640434265
+      ],
+      "pathology_metrics": {
+        "macro_f1": 0.1988,
+        "n_classes_evaluated": 3,
+        "per_class": {
+          "bradicardia": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1912,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "taquicardia": {
+            "f1": 0.5769,
+            "precision": 0.8152,
+            "recall": 0.4464,
+            "support": 168,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1727,
+                17
+              ],
+              [
+                93,
+                75
+              ]
+            ]
+          },
+          "arritmia": {
+            "f1": null,
+            "precision": null,
+            "recall": null,
+            "support": 0,
+            "n_valid_samples": 0,
+            "confusion_matrix": null
+          },
+          "hipoxemia": {
+            "f1": 0.0194,
+            "precision": 0.0123,
+            "recall": 0.0455,
+            "support": 110,
+            "n_valid_samples": 1911,
+            "confusion_matrix": [
+              [
+                1401,
+                400
+              ],
+              [
+                105,
+                5
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 5,
+    "train": {
+      "loss": 1.1470965002925382,
+      "mse": 0.8513375313433865,
+      "pearson": 0.6251373585297971,
+      "smooth": 0.01179672167855105,
+      "pathology_bce": 0.5376921652057236
+    },
+    "val": {
+      "loss": 1.3125452730944964,
+      "mse": 0.9851515245736893,
+      "pearson": 0.7826649305960125,
+      "smooth": 0.010194711749554927,
+      "pathology_bce": 0.45943645415944534,
+      "rmse_mean": 0.9925479888916016,
+      "prd_mean": 99.24153137207031,
+      "corr_mean": 0.22265921533107758,
+      "prd_per_lead": [
+        99.24153137207031
+      ],
+      "corr_per_lead": [
+        0.22265921533107758
+      ],
+      "pathology_metrics": {
+        "macro_f1": 0.2274,
+        "n_classes_evaluated": 3,
+        "per_class": {
+          "bradicardia": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1912,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "taquicardia": {
+            "f1": 0.6121,
+            "precision": 0.7611,
+            "recall": 0.5119,
+            "support": 168,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1717,
+                27
+              ],
+              [
+                82,
+                86
+              ]
+            ]
+          },
+          "arritmia": {
+            "f1": null,
+            "precision": null,
+            "recall": null,
+            "support": 0,
+            "n_valid_samples": 0,
+            "confusion_matrix": null
+          },
+          "hipoxemia": {
+            "f1": 0.0702,
+            "precision": 0.0396,
+            "recall": 0.3091,
+            "support": 110,
+            "n_valid_samples": 1911,
+            "confusion_matrix": [
+              [
+                976,
+                825
+              ],
+              [
+                76,
+                34
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 6,
+    "train": {
+      "loss": 1.095290744044181,
+      "mse": 0.8179569075352533,
+      "pearson": 0.5869137906629172,
+      "smooth": 0.015343430403988896,
+      "pathology_bce": 0.5024576576877782
+    },
+    "val": {
+      "loss": 1.2166410016215496,
+      "mse": 0.9032048540634091,
+      "pearson": 0.6967402760204411,
+      "smooth": 0.008798181745671827,
+      "pathology_bce": 0.5185683828517483,
+      "rmse_mean": 0.9503708481788635,
+      "prd_mean": 95.02438354492188,
+      "corr_mean": 0.31384801864624023,
+      "prd_per_lead": [
+        95.02438354492188
+      ],
+      "corr_per_lead": [
+        0.31384801864624023
+      ],
+      "pathology_metrics": {
+        "macro_f1": 0.1647,
+        "n_classes_evaluated": 3,
+        "per_class": {
+          "bradicardia": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1911,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "taquicardia": {
+            "f1": 0.4211,
+            "precision": 0.6582,
+            "recall": 0.3095,
+            "support": 168,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1717,
+                27
+              ],
+              [
+                116,
+                52
+              ]
+            ]
+          },
+          "arritmia": {
+            "f1": null,
+            "precision": null,
+            "recall": null,
+            "support": 0,
+            "n_valid_samples": 0,
+            "confusion_matrix": null
+          },
+          "hipoxemia": {
+            "f1": 0.073,
+            "precision": 0.0414,
+            "recall": 0.3091,
+            "support": 110,
+            "n_valid_samples": 1911,
+            "confusion_matrix": [
+              [
+                1013,
+                788
+              ],
+              [
+                76,
+                34
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 7,
+    "train": {
+      "loss": 1.060824076667158,
+      "mse": 0.7946465972244656,
+      "pearson": 0.5571976315415443,
+      "smooth": 0.018338211641920992,
+      "pathology_bce": 0.4910980096699082
+    },
+    "val": {
+      "loss": 1.3385531393553922,
+      "mse": 1.006992584990657,
+      "pearson": 0.7901727348940143,
+      "smooth": 0.0153099911903113,
+      "pathology_bce": 0.4686990130895351,
+      "rmse_mean": 1.0034902095794678,
+      "prd_mean": 100.33560943603516,
+      "corr_mean": 0.2312554270029068,
+      "prd_per_lead": [
+        100.33560943603516
+      ],
+      "corr_per_lead": [
+        0.2312554270029068
+      ],
+      "pathology_metrics": {
+        "macro_f1": 0.2025,
+        "n_classes_evaluated": 3,
+        "per_class": {
+          "bradicardia": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1912,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "taquicardia": {
+            "f1": 0.5455,
+            "precision": 0.6279,
+            "recall": 0.4821,
+            "support": 168,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1696,
+                48
+              ],
+              [
+                87,
+                81
+              ]
+            ]
+          },
+          "arritmia": {
+            "f1": null,
+            "precision": null,
+            "recall": null,
+            "support": 0,
+            "n_valid_samples": 0,
+            "confusion_matrix": null
+          },
+          "hipoxemia": {
+            "f1": 0.0622,
+            "precision": 0.0379,
+            "recall": 0.1727,
+            "support": 110,
+            "n_valid_samples": 1911,
+            "confusion_matrix": [
+              [
+                1319,
+                482
+              ],
+              [
+                91,
+                19
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 8,
+    "train": {
+      "loss": 1.0358104982912568,
+      "mse": 0.777796312217544,
+      "pearson": 0.5383624011613446,
+      "smooth": 0.019793249398248242,
+      "pathology_bce": 0.47811029110881464
+    },
+    "val": {
+      "loss": 1.1983050644148343,
+      "mse": 0.9154939865966222,
+      "pearson": 0.6951101438520344,
+      "smooth": 0.025705254383416355,
+      "pathology_bce": 0.36713874489692466,
+      "rmse_mean": 0.9568144679069519,
+      "prd_mean": 95.66866302490234,
+      "corr_mean": 0.3327884078025818,
+      "prd_per_lead": [
+        95.66866302490234
+      ],
+      "corr_per_lead": [
+        0.3327884078025818
+      ],
+      "pathology_metrics": {
+        "macro_f1": 0.2907,
+        "n_classes_evaluated": 3,
+        "per_class": {
+          "bradicardia": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1912,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "taquicardia": {
+            "f1": 0.7379,
+            "precision": 0.6444,
+            "recall": 0.8631,
+            "support": 168,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1664,
+                80
+              ],
+              [
+                23,
+                145
+              ]
+            ]
+          },
+          "arritmia": {
+            "f1": null,
+            "precision": null,
+            "recall": null,
+            "support": 0,
+            "n_valid_samples": 0,
+            "confusion_matrix": null
+          },
+          "hipoxemia": {
+            "f1": 0.1341,
+            "precision": 0.0724,
+            "recall": 0.9091,
+            "support": 110,
+            "n_valid_samples": 1911,
+            "confusion_matrix": [
+              [
+                520,
+                1281
+              ],
+              [
+                10,
+                100
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 9,
+    "train": {
+      "loss": 0.9980080469382857,
+      "mse": 0.7521584845043681,
+      "pearson": 0.5113110897403603,
+      "smooth": 0.023445295809882014,
+      "pathology_bce": 0.45764372998312536
+    },
+    "val": {
+      "loss": 1.2379358513085912,
+      "mse": 0.9215507110791227,
+      "pearson": 0.6955691952585675,
+      "smooth": 0.018913071181734235,
+      "pathology_bce": 0.5347348508974499,
+      "rmse_mean": 0.9599742889404297,
+      "prd_mean": 95.98460388183594,
+      "corr_mean": 0.3150629997253418,
+      "prd_per_lead": [
+        95.98460388183594
+      ],
+      "corr_per_lead": [
+        0.3150629997253418
+      ],
+      "pathology_metrics": {
+        "macro_f1": 0.1652,
+        "n_classes_evaluated": 3,
+        "per_class": {
+          "bradicardia": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1907,
+                5
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "taquicardia": {
+            "f1": 0.4202,
+            "precision": 0.7143,
+            "recall": 0.2976,
+            "support": 168,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1724,
+                20
+              ],
+              [
+                118,
+                50
+              ]
+            ]
+          },
+          "arritmia": {
+            "f1": null,
+            "precision": null,
+            "recall": null,
+            "support": 0,
+            "n_valid_samples": 0,
+            "confusion_matrix": null
+          },
+          "hipoxemia": {
+            "f1": 0.0753,
+            "precision": 0.0414,
+            "recall": 0.4182,
+            "support": 110,
+            "n_valid_samples": 1911,
+            "confusion_matrix": [
+              [
+                735,
+                1066
+              ],
+              [
+                64,
+                46
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 10,
+    "train": {
+      "loss": 0.9723415038076904,
+      "mse": 0.7352344120784673,
+      "pearson": 0.4939129895550991,
+      "smooth": 0.026009116032576905,
+      "pathology_bce": 0.44003569666921455
+    },
+    "val": {
+      "loss": 1.2602377800761906,
+      "mse": 0.9608162626561759,
+      "pearson": 0.7318390897128373,
+      "smooth": 0.01853450870912943,
+      "pathology_bce": 0.3953836960523198,
+      "rmse_mean": 0.9802123308181763,
+      "prd_mean": 98.00813293457031,
+      "corr_mean": 0.2661706805229187,
+      "prd_per_lead": [
+        98.00813293457031
+      ],
+      "corr_per_lead": [
+        0.2661706805229187
+      ],
+      "pathology_metrics": {
+        "macro_f1": 0.2671,
+        "n_classes_evaluated": 3,
+        "per_class": {
+          "bradicardia": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1912,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "taquicardia": {
+            "f1": 0.6954,
+            "precision": 0.7197,
+            "recall": 0.6726,
+            "support": 168,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1700,
+                44
+              ],
+              [
+                55,
+                113
+              ]
+            ]
+          },
+          "arritmia": {
+            "f1": null,
+            "precision": null,
+            "recall": null,
+            "support": 0,
+            "n_valid_samples": 0,
+            "confusion_matrix": null
+          },
+          "hipoxemia": {
+            "f1": 0.1058,
+            "precision": 0.0587,
+            "recall": 0.5364,
+            "support": 110,
+            "n_valid_samples": 1911,
+            "confusion_matrix": [
+              [
+                855,
+                946
+              ],
+              [
+                51,
+                59
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 11,
+    "train": {
+      "loss": 0.9496360080068137,
+      "mse": 0.7222672082390247,
+      "pearson": 0.48133349170633827,
+      "smooth": 0.02798585821097255,
+      "pathology_bce": 0.40989999572158914
+    },
+    "val": {
+      "loss": 1.3739421774153928,
+      "mse": 1.014213339803608,
+      "pearson": 0.7809654035328821,
+      "smooth": 0.018559040443262544,
+      "pathology_bce": 0.6227888154434859,
+      "rmse_mean": 1.0070815086364746,
+      "prd_mean": 100.69469451904297,
+      "corr_mean": 0.2139979749917984,
+      "prd_per_lead": [
+        100.69469451904297
+      ],
+      "corr_per_lead": [
+        0.2139979749917984
+      ],
+      "pathology_metrics": {
+        "macro_f1": 0.1521,
+        "n_classes_evaluated": 3,
+        "per_class": {
+          "bradicardia": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1900,
+                12
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "taquicardia": {
+            "f1": 0.3238,
+            "precision": 0.8095,
+            "recall": 0.2024,
+            "support": 168,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1736,
+                8
+              ],
+              [
+                134,
+                34
+              ]
+            ]
+          },
+          "arritmia": {
+            "f1": null,
+            "precision": null,
+            "recall": null,
+            "support": 0,
+            "n_valid_samples": 0,
+            "confusion_matrix": null
+          },
+          "hipoxemia": {
+            "f1": 0.1325,
+            "precision": 0.0806,
+            "recall": 0.3727,
+            "support": 110,
+            "n_valid_samples": 1911,
+            "confusion_matrix": [
+              [
+                1333,
+                468
+              ],
+              [
+                69,
+                41
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 12,
+    "train": {
+      "loss": 0.9318325505152463,
+      "mse": 0.7110825670646657,
+      "pearson": 0.469063875565469,
+      "smooth": 0.02971974231548666,
+      "pathology_bce": 0.39529630861854287
+    },
+    "val": {
+      "loss": 1.3480794100581852,
+      "mse": 1.03311592839253,
+      "pearson": 0.7991152001724083,
+      "smooth": 0.01868404871219122,
+      "pathology_bce": 0.3724012474011178,
+      "rmse_mean": 1.0164231061935425,
+      "prd_mean": 101.62872314453125,
+      "corr_mean": 0.20024308562278748,
+      "prd_per_lead": [
+        101.62872314453125
+      ],
+      "corr_per_lead": [
+        0.20024308562278748
+      ],
+      "pathology_metrics": {
+        "macro_f1": 0.2904,
+        "n_classes_evaluated": 3,
+        "per_class": {
+          "bradicardia": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1912,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "taquicardia": {
+            "f1": 0.7029,
+            "precision": 0.7586,
+            "recall": 0.6548,
+            "support": 168,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1709,
+                35
+              ],
+              [
+                58,
+                110
+              ]
+            ]
+          },
+          "arritmia": {
+            "f1": null,
+            "precision": null,
+            "recall": null,
+            "support": 0,
+            "n_valid_samples": 0,
+            "confusion_matrix": null
+          },
+          "hipoxemia": {
+            "f1": 0.1684,
+            "precision": 0.0982,
+            "recall": 0.5909,
+            "support": 110,
+            "n_valid_samples": 1911,
+            "confusion_matrix": [
+              [
+                1204,
+                597
+              ],
+              [
+                45,
+                65
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 13,
+    "train": {
+      "loss": 0.8854635185776395,
+      "mse": 0.6805474785581294,
+      "pearson": 0.44153375763607156,
+      "smooth": 0.03377005859329666,
+      "pathology_bce": 0.35715480063583394
+    },
+    "val": {
+      "loss": 1.3350844774784902,
+      "mse": 1.0282050570683499,
+      "pearson": 0.7787587814750033,
+      "smooth": 0.023341935463093814,
+      "pathology_bce": 0.3620901524272424,
+      "rmse_mean": 1.0140044689178467,
+      "prd_mean": 101.38689422607422,
+      "corr_mean": 0.20928743481636047,
+      "prd_per_lead": [
+        101.38689422607422
+      ],
+      "corr_per_lead": [
+        0.20928743481636047
+      ],
+      "pathology_metrics": {
+        "macro_f1": 0.2892,
+        "n_classes_evaluated": 3,
+        "per_class": {
+          "bradicardia": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1912,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "taquicardia": {
+            "f1": 0.689,
+            "precision": 0.7063,
+            "recall": 0.6726,
+            "support": 168,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1697,
+                47
+              ],
+              [
+                55,
+                113
+              ]
+            ]
+          },
+          "arritmia": {
+            "f1": null,
+            "precision": null,
+            "recall": null,
+            "support": 0,
+            "n_valid_samples": 0,
+            "confusion_matrix": null
+          },
+          "hipoxemia": {
+            "f1": 0.1785,
+            "precision": 0.1074,
+            "recall": 0.5273,
+            "support": 110,
+            "n_valid_samples": 1911,
+            "confusion_matrix": [
+              [
+                1319,
+                482
+              ],
+              [
+                52,
+                58
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 14,
+    "train": {
+      "loss": 0.8599425188223743,
+      "mse": 0.6652863826490125,
+      "pearson": 0.42709595312744114,
+      "smooth": 0.03721500569300727,
+      "pathology_bce": 0.32741423172210327
+    },
+    "val": {
+      "loss": 1.357556569775777,
+      "mse": 1.0506405341575336,
+      "pearson": 0.783308992575402,
+      "smooth": 0.030094087466784603,
+      "pathology_bce": 0.3553072041734492,
+      "rmse_mean": 1.0250074863433838,
+      "prd_mean": 102.48705291748047,
+      "corr_mean": 0.2150791883468628,
+      "prd_per_lead": [
+        102.48705291748047
+      ],
+      "corr_per_lead": [
+        0.2150791883468628
+      ],
+      "pathology_metrics": {
+        "macro_f1": 0.3002,
+        "n_classes_evaluated": 3,
+        "per_class": {
+          "bradicardia": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1912,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "taquicardia": {
+            "f1": 0.7022,
+            "precision": 0.7417,
+            "recall": 0.6667,
+            "support": 168,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1705,
+                39
+              ],
+              [
+                56,
+                112
+              ]
+            ]
+          },
+          "arritmia": {
+            "f1": null,
+            "precision": null,
+            "recall": null,
+            "support": 0,
+            "n_valid_samples": 0,
+            "confusion_matrix": null
+          },
+          "hipoxemia": {
+            "f1": 0.1983,
+            "precision": 0.1177,
+            "recall": 0.6273,
+            "support": 110,
+            "n_valid_samples": 1911,
+            "confusion_matrix": [
+              [
+                1284,
+                517
+              ],
+              [
+                41,
+                69
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 15,
+    "train": {
+      "loss": 0.8417575334959505,
+      "mse": 0.6549906466850731,
+      "pearson": 0.41773062717188575,
+      "smooth": 0.039386441933726334,
+      "pathology_bce": 0.30192058067552324
+    },
+    "val": {
+      "loss": 1.4165961258580995,
+      "mse": 1.0560849318943264,
+      "pearson": 0.7773346688956895,
+      "smooth": 0.03198711823469425,
+      "pathology_bce": 0.6323461881429581,
+      "rmse_mean": 1.0276598930358887,
+      "prd_mean": 102.75225830078125,
+      "corr_mean": 0.22677525877952576,
+      "prd_per_lead": [
+        102.75225830078125
+      ],
+      "corr_per_lead": [
+        0.22677525877952576
+      ],
+      "pathology_metrics": {
+        "macro_f1": 0.1679,
+        "n_classes_evaluated": 3,
+        "per_class": {
+          "bradicardia": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1912,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "taquicardia": {
+            "f1": 0.3364,
+            "precision": 0.7115,
+            "recall": 0.2202,
+            "support": 168,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1729,
+                15
+              ],
+              [
+                131,
+                37
+              ]
+            ]
+          },
+          "arritmia": {
+            "f1": null,
+            "precision": null,
+            "recall": null,
+            "support": 0,
+            "n_valid_samples": 0,
+            "confusion_matrix": null
+          },
+          "hipoxemia": {
+            "f1": 0.1674,
+            "precision": 0.0988,
+            "recall": 0.5455,
+            "support": 110,
+            "n_valid_samples": 1911,
+            "confusion_matrix": [
+              [
+                1254,
+                547
+              ],
+              [
+                50,
+                60
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 16,
+    "train": {
+      "loss": 0.8350995495285006,
+      "mse": 0.6522474191400518,
+      "pearson": 0.4153878920885199,
+      "smooth": 0.03978427826686273,
+      "pathology_bce": 0.2858409741793827
+    },
+    "val": {
+      "loss": 1.3511031529394653,
+      "mse": 1.0344684887131887,
+      "pearson": 0.7569826447315295,
+      "smooth": 0.035290010055238734,
+      "pathology_bce": 0.4430294395833584,
+      "rmse_mean": 1.0170882940292358,
+      "prd_mean": 101.69522857666016,
+      "corr_mean": 0.24312658607959747,
+      "prd_per_lead": [
+        101.69522857666016
+      ],
+      "corr_per_lead": [
+        0.24312658607959747
+      ],
+      "pathology_metrics": {
+        "macro_f1": 0.2552,
+        "n_classes_evaluated": 3,
+        "per_class": {
+          "bradicardia": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1912,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "taquicardia": {
+            "f1": 0.5993,
+            "precision": 0.8081,
+            "recall": 0.4762,
+            "support": 168,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1725,
+                19
+              ],
+              [
+                88,
+                80
+              ]
+            ]
+          },
+          "arritmia": {
+            "f1": null,
+            "precision": null,
+            "recall": null,
+            "support": 0,
+            "n_valid_samples": 0,
+            "confusion_matrix": null
+          },
+          "hipoxemia": {
+            "f1": 0.1664,
+            "precision": 0.1028,
+            "recall": 0.4364,
+            "support": 110,
+            "n_valid_samples": 1911,
+            "confusion_matrix": [
+              [
+                1382,
+                419
+              ],
+              [
+                62,
+                48
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 17,
+    "train": {
+      "loss": 0.8061649809045495,
+      "mse": 0.6329546151522535,
+      "pearson": 0.39805440764713157,
+      "smooth": 0.043105193104219126,
+      "pathology_bce": 0.26344420437699745
+    },
+    "val": {
+      "loss": 1.380091383118011,
+      "mse": 1.0615074933822184,
+      "pearson": 0.7904539675642756,
+      "smooth": 0.03155510973917889,
+      "pathology_bce": 0.40305718223108405,
+      "rmse_mean": 1.0302947759628296,
+      "prd_mean": 103.01570892333984,
+      "corr_mean": 0.20804163813591003,
+      "prd_per_lead": [
+        103.01570892333984
+      ],
+      "corr_per_lead": [
+        0.20804163813591003
+      ],
+      "pathology_metrics": {
+        "macro_f1": 0.2851,
+        "n_classes_evaluated": 3,
+        "per_class": {
+          "bradicardia": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1912,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "taquicardia": {
+            "f1": 0.6754,
+            "precision": 0.7518,
+            "recall": 0.6131,
+            "support": 168,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1710,
+                34
+              ],
+              [
+                65,
+                103
+              ]
+            ]
+          },
+          "arritmia": {
+            "f1": null,
+            "precision": null,
+            "recall": null,
+            "support": 0,
+            "n_valid_samples": 0,
+            "confusion_matrix": null
+          },
+          "hipoxemia": {
+            "f1": 0.1799,
+            "precision": 0.1077,
+            "recall": 0.5455,
+            "support": 110,
+            "n_valid_samples": 1911,
+            "confusion_matrix": [
+              [
+                1304,
+                497
+              ],
+              [
+                50,
+                60
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 18,
+    "train": {
+      "loss": 0.795895254872445,
+      "mse": 0.6262618765782224,
+      "pearson": 0.39195448859854115,
+      "smooth": 0.045213493765758284,
+      "pathology_bce": 0.25457101887821987
+    },
+    "val": {
+      "loss": 1.3743692367146703,
+      "mse": 1.0543266362724943,
+      "pearson": 0.783554949271629,
+      "smooth": 0.035434394700756634,
+      "pathology_bce": 0.4204137863505585,
+      "rmse_mean": 1.0268040895462036,
+      "prd_mean": 102.66667938232422,
+      "corr_mean": 0.21704711019992828,
+      "prd_per_lead": [
+        102.66667938232422
+      ],
+      "corr_per_lead": [
+        0.21704711019992828
+      ],
+      "pathology_metrics": {
+        "macro_f1": 0.2659,
+        "n_classes_evaluated": 3,
+        "per_class": {
+          "bradicardia": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1912,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "taquicardia": {
+            "f1": 0.609,
+            "precision": 0.7273,
+            "recall": 0.5238,
+            "support": 168,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1711,
+                33
+              ],
+              [
+                80,
+                88
+              ]
+            ]
+          },
+          "arritmia": {
+            "f1": null,
+            "precision": null,
+            "recall": null,
+            "support": 0,
+            "n_valid_samples": 0,
+            "confusion_matrix": null
+          },
+          "hipoxemia": {
+            "f1": 0.1888,
+            "precision": 0.1146,
+            "recall": 0.5364,
+            "support": 110,
+            "n_valid_samples": 1911,
+            "confusion_matrix": [
+              [
+                1345,
+                456
+              ],
+              [
+                51,
+                59
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 19,
+    "train": {
+      "loss": 0.7893644119628027,
+      "mse": 0.6226759935079315,
+      "pearson": 0.3892508085967773,
+      "smooth": 0.04552760096773443,
+      "pathology_bce": 0.24389170807830016
+    },
+    "val": {
+      "loss": 1.34453261023286,
+      "mse": 1.0203095898967407,
+      "pearson": 0.75443928935039,
+      "smooth": 0.04085982268263107,
+      "pathology_bce": 0.484704479130928,
+      "rmse_mean": 1.010103702545166,
+      "prd_mean": 100.99686431884766,
+      "corr_mean": 0.25063610076904297,
+      "prd_per_lead": [
+        100.99686431884766
+      ],
+      "corr_per_lead": [
+        0.25063610076904297
+      ],
+      "pathology_metrics": {
+        "macro_f1": 0.2208,
+        "n_classes_evaluated": 3,
+        "per_class": {
+          "bradicardia": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1912,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "taquicardia": {
+            "f1": 0.5079,
+            "precision": 0.7619,
+            "recall": 0.381,
+            "support": 168,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1724,
+                20
+              ],
+              [
+                104,
+                64
+              ]
+            ]
+          },
+          "arritmia": {
+            "f1": null,
+            "precision": null,
+            "recall": null,
+            "support": 0,
+            "n_valid_samples": 0,
+            "confusion_matrix": null
+          },
+          "hipoxemia": {
+            "f1": 0.1544,
+            "precision": 0.098,
+            "recall": 0.3636,
+            "support": 110,
+            "n_valid_samples": 1911,
+            "confusion_matrix": [
+              [
+                1433,
+                368
+              ],
+              [
+                70,
+                40
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 20,
+    "train": {
+      "loss": 0.7818448714797633,
+      "mse": 0.6192758190027784,
+      "pearson": 0.3859830309850346,
+      "smooth": 0.04694146491147263,
+      "pathology_bce": 0.22809785289966134
+    },
+    "val": {
+      "loss": 1.4208938616589024,
+      "mse": 1.0902943271972145,
+      "pearson": 0.8143216770563165,
+      "smooth": 0.03380372453184806,
+      "pathology_bce": 0.42720944790567067,
+      "rmse_mean": 1.0441715717315674,
+      "prd_mean": 104.4031982421875,
+      "corr_mean": 0.18867067992687225,
+      "prd_per_lead": [
+        104.4031982421875
+      ],
+      "corr_per_lead": [
+        0.18867067992687225
+      ],
+      "pathology_metrics": {
+        "macro_f1": 0.2766,
+        "n_classes_evaluated": 3,
+        "per_class": {
+          "bradicardia": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1912,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "taquicardia": {
+            "f1": 0.6246,
+            "precision": 0.7607,
+            "recall": 0.5298,
+            "support": 168,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1716,
+                28
+              ],
+              [
+                79,
+                89
+              ]
+            ]
+          },
+          "arritmia": {
+            "f1": null,
+            "precision": null,
+            "recall": null,
+            "support": 0,
+            "n_valid_samples": 0,
+            "confusion_matrix": null
+          },
+          "hipoxemia": {
+            "f1": 0.2054,
+            "precision": 0.126,
+            "recall": 0.5545,
+            "support": 110,
+            "n_valid_samples": 1911,
+            "confusion_matrix": [
+              [
+                1378,
+                423
+              ],
+              [
+                49,
+                61
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 21,
+    "train": {
+      "loss": 0.7671018063550991,
+      "mse": 0.6091152170213197,
+      "pearson": 0.3776100437372909,
+      "smooth": 0.048876240657255404,
+      "pathology_bce": 0.21766856338383708
+    },
+    "val": {
+      "loss": 1.374223583911752,
+      "mse": 1.0548314813789463,
+      "pearson": 0.7873458470759531,
+      "smooth": 0.0357077457010746,
+      "pathology_bce": 0.41148945458513925,
+      "rmse_mean": 1.0270498991012573,
+      "prd_mean": 102.69125366210938,
+      "corr_mean": 0.21558216214179993,
+      "prd_per_lead": [
+        102.69125366210938
+      ],
+      "corr_per_lead": [
+        0.21558216214179993
+      ],
+      "pathology_metrics": {
+        "macro_f1": 0.2857,
+        "n_classes_evaluated": 3,
+        "per_class": {
+          "bradicardia": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1912,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "taquicardia": {
+            "f1": 0.6755,
+            "precision": 0.7612,
+            "recall": 0.6071,
+            "support": 168,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1712,
+                32
+              ],
+              [
+                66,
+                102
+              ]
+            ]
+          },
+          "arritmia": {
+            "f1": null,
+            "precision": null,
+            "recall": null,
+            "support": 0,
+            "n_valid_samples": 0,
+            "confusion_matrix": null
+          },
+          "hipoxemia": {
+            "f1": 0.1815,
+            "precision": 0.1096,
+            "recall": 0.5273,
+            "support": 110,
+            "n_valid_samples": 1911,
+            "confusion_matrix": [
+              [
+                1330,
+                471
+              ],
+              [
+                52,
+                58
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 22,
+    "train": {
+      "loss": 0.7633577196446201,
+      "mse": 0.6072513869284253,
+      "pearson": 0.37565633331770565,
+      "smooth": 0.04956598439947055,
+      "pathology_bce": 0.2111736841600255
+    },
+    "val": {
+      "loss": 1.383085042861715,
+      "mse": 1.0599694042525032,
+      "pearson": 0.7828284614255737,
+      "smooth": 0.03808811434766737,
+      "pathology_bce": 0.4367880472819862,
+      "rmse_mean": 1.029548168182373,
+      "prd_mean": 102.9410629272461,
+      "corr_mean": 0.2233704924583435,
+      "prd_per_lead": [
+        102.9410629272461
+      ],
+      "corr_per_lead": [
+        0.2233704924583435
+      ],
+      "pathology_metrics": {
+        "macro_f1": 0.2679,
+        "n_classes_evaluated": 3,
+        "per_class": {
+          "bradicardia": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1912,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "taquicardia": {
+            "f1": 0.6056,
+            "precision": 0.7414,
+            "recall": 0.5119,
+            "support": 168,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1714,
+                30
+              ],
+              [
+                82,
+                86
+              ]
+            ]
+          },
+          "arritmia": {
+            "f1": null,
+            "precision": null,
+            "recall": null,
+            "support": 0,
+            "n_valid_samples": 0,
+            "confusion_matrix": null
+          },
+          "hipoxemia": {
+            "f1": 0.1981,
+            "precision": 0.1202,
+            "recall": 0.5636,
+            "support": 110,
+            "n_valid_samples": 1911,
+            "confusion_matrix": [
+              [
+                1347,
+                454
+              ],
+              [
+                48,
+                62
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 23,
+    "train": {
+      "loss": 0.7612771403229774,
+      "mse": 0.6062272570400336,
+      "pearson": 0.374862395140361,
+      "smooth": 0.050137329160793054,
+      "pathology_bce": 0.20708347533481833
+    },
+    "val": {
+      "loss": 1.3717775369787815,
+      "mse": 1.0455454226318264,
+      "pearson": 0.7686942925513041,
+      "smooth": 0.038120216047040585,
+      "pathology_bce": 0.4734916781040228,
+      "rmse_mean": 1.0225191116333008,
+      "prd_mean": 102.23825073242188,
+      "corr_mean": 0.2362256944179535,
+      "prd_per_lead": [
+        102.23825073242188
+      ],
+      "corr_per_lead": [
+        0.2362256944179535
+      ],
+      "pathology_metrics": {
+        "macro_f1": 0.2482,
+        "n_classes_evaluated": 3,
+        "per_class": {
+          "bradicardia": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1912,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "taquicardia": {
+            "f1": 0.5522,
+            "precision": 0.74,
+            "recall": 0.4405,
+            "support": 168,
+            "n_valid_samples": 1912,
+            "confusion_matrix": [
+              [
+                1718,
+                26
+              ],
+              [
+                94,
+                74
+              ]
+            ]
+          },
+          "arritmia": {
+            "f1": null,
+            "precision": null,
+            "recall": null,
+            "support": 0,
+            "n_valid_samples": 0,
+            "confusion_matrix": null
+          },
+          "hipoxemia": {
+            "f1": 0.1922,
+            "precision": 0.1206,
+            "recall": 0.4727,
+            "support": 110,
+            "n_valid_samples": 1911,
+            "confusion_matrix": [
+              [
+                1422,
+                379
+              ],
+              [
+                58,
+                52
+              ]
+            ]
+          }
+        }
+      }
+    }
+  }
+]

@@ -1,1 +1,7 @@
-{"version": "2026-10-06 19:55:31"}
+{
+  "version": "20261101-221134",
+  "updated_at": "2026-11-01T22:11:34.934548",
+  "total_records": 8,
+  "checkpoint": "C:\\Users\\Sistemas\\Documents\\VsCode\\Retos\\HealtHeartPredictionSystem\\checkpointsModelo2_h64_l1_d2_in3_v3\\best_model.pt",
+  "device": "cpu"
+}

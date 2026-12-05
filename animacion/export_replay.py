@@ -1,83 +1,188 @@
-"""Exporta predicciones del modelo a replay.json para index.html.
+"""Exporta las predicciones de Modelo2 v3 a replay.json para index.html.
 
-Uso (al terminar un entrenamiento o al guardar un checkpoint):
-    python export_replay.py --data mit-bih-arrhythmia-database-1.0.0 --records 220 --model Modelo2 --out .
-    En caso de estar en otra carpeta que no sea root:
-    python mi_carpeta/export_replay.py --data mit-bih-arrhythmia-database-1.0.0 --records 220 --model Modelo2 --out mi_carpeta.
-    
-El visor consulta replay.meta.json cada 10 s; si la versión cambia, recarga.
-Hacer que se genere la animacion en el archivo html: 
-    python -m http.server 800
+Uso:
+    python export_replay.py --data ../bidmc-ppg-and-respiration-dataset-1.0.0
+    python export_replay.py --data ../bidmc-ppg-and-respiration-dataset-1.0.0 --records 05 12
+    python export_replay.py --data ../bidmc-ppg-and-respiration-dataset-1.0.0 --max-windows 0
 
-    Exporta predicciones del modelo a replay.json para index.html.
+--max-windows es por registro (0 = todas las ventanas del registro).
+Despues sirve la carpeta:  python -m http.server 8000
 
-Uso (al terminar un entrenamiento o al guardar un checkpoint):
-    python export_replay.py --records 220 102 --model ckpt-s0 --out .
-
-El visor consulta replay.meta.json cada 10 s; si la versión cambia, recarga.
+El visor consulta replay.meta.json cada 10 s y recarga si la version cambia.
 """
-import argparse, json, time
-from collections import Counter
+import argparse
+import json
+import traceback
+from datetime import datetime
 from pathlib import Path
 
+import nbformat
 import numpy as np
-import wfdb
+import torch
 
-FS, PRE, WIN, MAX_BEATS = 360, 144, 360, 25
-AAMI = {"N": "N", "L": "N", "R": "N", "e": "N", "j": "N", "A": "S", "a": "S", "J": "S",
-        "S": "S", "V": "V", "E": "V", "F": "F", "/": "Q", "f": "Q", "Q": "Q"}
-CLASSES = ["N", "S", "V", "F", "Q"]
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+
+NOTEBOOK_PATH = ROOT / "Modelo2_v3.ipynb"
+CHECKPOINT_PATH = ROOT / "checkpointsModelo2_h64_l1_d2_in3_v3" / "best_model.pt"
+OUTPUT_PATH = HERE / "replay.json"
+META_PATH = HERE / "replay.meta.json"
+
+FS = 125
+WINDOW = 500
+THRESHOLD = 0.5
+BATCH = 32
+DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
-def predict_windows(windows: np.ndarray):
-    """Datos simulados temporales para ver la animación."""
-    B = windows.shape[0]
-    probs = np.random.rand(B, 5)
-    probs /= probs.sum(axis=1, keepdims=True) # Probabilidades que suman 1
-    recon = windows + 0.05                  # Reconstrucción simulada
-    att = np.random.rand(B, 24)             # Atención simulada para los 24 nodos
-    return probs, recon, att
+def load_notebook_definitions():
+    if not NOTEBOOK_PATH.exists():
+        raise FileNotFoundError(f"No se encontro el notebook: {NOTEBOOK_PATH}")
+    print("[INFO] Cargando definiciones del notebook...")
+    notebook = nbformat.read(NOTEBOOK_PATH, as_version=4)
+    namespace = {"__name__": "notebook_export"}
+    for index, cell in enumerate(notebook.cells):
+        if cell.cell_type != "code":
+            continue
+        source = cell.source.strip()
+        if not source or "RUN_LAG_DIAGNOSTIC" in source:
+            continue
+        exec(compile(source, f"{NOTEBOOK_PATH}:cell_{index}", "exec"), namespace)
+    required = ["BIDMCDataset", "BioMEMOximetryToECG", "build_default_heart_graph", "PATHOLOGY_NAMES"]
+    missing = [s for s in required if s not in namespace]
+    if missing:
+        raise RuntimeError(f"Faltan definiciones en el notebook: {missing}")
+    return namespace
 
 
-def build_record(path: Path, rec_id: str):
-    rec = wfdb.rdrecord(str(path / rec_id))
-    ann = wfdb.rdann(str(path / rec_id), "atr")
-    sig = rec.p_signal[:, 0].astype(np.float32)
-    sig = (sig - sig.mean()) / (sig.std() + 1e-8)
-    n_seg = MAX_BEATS * FS
-    idx = [(s, AAMI[y]) for s, y in zip(ann.sample, ann.symbol) if y in AAMI and s < n_seg + 5 * FS]
-    idx = [(s, c) for s, c in idx if s - PRE >= 0 and s - PRE + WIN <= len(sig)][:MAX_BEATS]
-    wins = np.stack([sig[s - PRE:s - PRE + WIN] for s, _ in idx])
-    probs, recon, att = predict_windows(wins)
-    end = idx[-1][0] + FS
-    beats = []
-    for k, (s, c) in enumerate(idx):
-        p = int(probs[k].argmax())
-        b = {"i": int(s), "true": c, "pred": CLASSES[p], "conf": float(probs[k][p]),
-             "target": wins[k].round(3).tolist(), "recon": recon[k].round(3).tolist()}
-        if att is not None:
-            b["att"] = (att[k] / (att[k].max() + 1e-8)).round(3).tolist()
-        beats.append(b)
-    ok = sum(b["pred"] == b["true"] for b in beats)
-    print(f"{rec_id}: exactitud {ok}/{len(beats)} | reales {Counter(b['true'] for b in beats)} | predichos {Counter(b['pred'] for b in beats)}")
-    if ok / len(beats) < 0.7:
-        print("  AVISO: exactitud baja; revisa orden de clases, model.eval(), alineacion R=144 y entradas RR del modelo")
-    return {"id": rec_id, "signal": sig[:end].round(3).tolist(), "beats": beats}
+def load_checkpoint():
+    if not CHECKPOINT_PATH.exists():
+        raise FileNotFoundError(f"No se encontro el checkpoint: {CHECKPOINT_PATH}")
+    print("[INFO] Cargando checkpoint...")
+    return torch.load(CHECKPOINT_PATH, map_location=DEVICE, weights_only=False)
+
+
+def build_model(namespace, checkpoint):
+    args = checkpoint.get("args", {})
+    if not isinstance(args, dict):
+        args = vars(args)
+    graph = namespace["build_default_heart_graph"](DEVICE)
+    model = namespace["BioMEMOximetryToECG"](
+        graph,
+        input_dim=3,
+        hidden_dim=args.get("hidden_dim", 64),
+        n_leads=1,
+        n_layers=args.get("n_layers", 1),
+        dropout=args.get("dropout", 0.15),
+        down=args.get("down", 2),
+    ).to(DEVICE)
+    model.load_state_dict(checkpoint["model_state"])
+    model.eval()
+    return model
+
+
+@torch.no_grad()
+def predict_batch(model, xs):
+    x = torch.stack(xs).to(DEVICE)  # [B, T, 3]
+    out = model(x, return_aux=False)
+    recon = out["ecg"].squeeze(-1).cpu().numpy()
+    probs = torch.sigmoid(out["pathology_logits"]).cpu().numpy()
+    return recon, probs
+
+
+def group_windows(dataset, wanted, max_windows):
+    groups = {}
+    for idx, (rec_path, _) in enumerate(dataset.windows):
+        name = Path(rec_path).name
+        if wanted and name not in wanted and name.replace("bidmc", "") not in wanted:
+            continue
+        groups.setdefault(name, []).append(idx)
+    if max_windows > 0:
+        groups = {k: v[:max_windows] for k, v in groups.items()}
+    return groups
+
+
+def export_record(dataset, model, names, idxs):
+    samples = [dataset[i] for i in idxs]
+    signal = np.concatenate([s[1].squeeze(-1).numpy() for s in samples])
+
+    recons, probs = [], []
+    for k in range(0, len(samples), BATCH):
+        r, p = predict_batch(model, [s[0] for s in samples[k:k + BATCH]])
+        recons.append(r)
+        probs.append(p)
+    recons = np.concatenate(recons)
+    probs = np.concatenate(probs)
+
+    windows = []
+    for j, (idx, sample) in enumerate(zip(idxs, samples)):
+        labels = sample[2].numpy()
+        valid = sample[3].numpy()
+        windows.append({
+            "i": int(dataset.windows[idx][1]),
+            "recon": np.round(recons[j], 3).tolist(),
+            "prob": {n: round(float(probs[j][c]), 4) for c, n in enumerate(names)},
+            "pred": {n: int(probs[j][c] >= THRESHOLD) for c, n in enumerate(names)},
+            "true": {n: (int(labels[c]) if bool(valid[c]) else None) for c, n in enumerate(names)},
+        })
+    return {"signal": np.round(signal, 3).tolist(), "windows": windows}
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Exportar predicciones a replay.json")
+    parser.add_argument("--data", type=Path, required=True, help="Ruta al dataset BIDMC")
+    parser.add_argument("--records", nargs="*", default=None, help="Registros: 05 12 o bidmc05 bidmc12")
+    parser.add_argument("--max-windows", type=int, default=30, help="Ventanas por registro; 0 = todas")
+    args = parser.parse_args()
+
+    if not args.data.exists():
+        raise FileNotFoundError(f"No existe el dataset: {args.data}")
+
+    namespace = load_notebook_definitions()
+    model = build_model(namespace, load_checkpoint())
+    names = list(namespace["PATHOLOGY_NAMES"])
+
+    dataset = namespace["BIDMCDataset"](
+        root_dir=str(args.data), split="test", T=WINDOW, stride=WINDOW, seed=42
+    )
+    groups = group_windows(dataset, set(args.records or []), args.max_windows)
+    if not groups:
+        raise RuntimeError("Ningun registro coincide con la seleccion en el split de test.")
+
+    records = []
+    for name, idxs in groups.items():
+        print(f"[INFO] {name}: {len(idxs)} ventanas")
+        try:
+            rec = export_record(dataset, model, names, idxs)
+            rec["id"] = name
+            records.append(rec)
+        except Exception as error:
+            print(f"[WARNING] Fallo en {name}: {error}")
+            traceback.print_exc()
+
+    version = datetime.now().strftime("%Y%m%d-%H%M%S")
+    replay = {
+        "version": version,
+        "model": "BioMEMOximetryToECG v3",
+        "fs": FS,
+        "window": WINDOW,
+        "threshold": THRESHOLD,
+        "pathology_names": names,
+        "records": records,
+    }
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+        json.dump(replay, f, ensure_ascii=False)
+    with open(META_PATH, "w", encoding="utf-8") as f:
+        json.dump({
+            "version": version,
+            "updated_at": datetime.now().isoformat(),
+            "total_records": len(records),
+            "checkpoint": str(CHECKPOINT_PATH),
+            "device": str(DEVICE),
+        }, f, ensure_ascii=False, indent=2)
+
+    print(f"[SUCCESS] {OUTPUT_PATH} | {len(records)} registros | version {version}")
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default="mit-bih-arrhythmia-database-1.0.0")
-    ap.add_argument("--records", nargs="+", default=["220"])
-    ap.add_argument("--model", default="modelo")
-    ap.add_argument("--out", default=".")
-    a = ap.parse_args()
-
-    version = time.strftime("%Y-%m-%d %H:%M:%S")
-    data = {"version": version, "model": a.model, "fs": FS,
-            "records": [build_record(Path(a.data), r) for r in a.records]}
-    out = Path(a.out)
-    (out / "replay.json").write_text(json.dumps(data, separators=(",", ":")))
-    # El meta se escribe al final, para que el visor nunca lea un replay a medio escribir.
-    (out / "replay.meta.json").write_text(json.dumps({"version": version}))
-    print(f"replay.json actualizado ({version})")
+    main()
